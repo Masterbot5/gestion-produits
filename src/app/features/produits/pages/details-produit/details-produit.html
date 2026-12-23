@@ -1,0 +1,43 @@
+<section class="page">
+  <!-- @if (produit; as p) { -->
+    <div class="heading">
+      <div>
+        <h1>{{ produit()?.nom }}</h1>
+        <p>Détails du produit</p>
+      </div>
+      <a [routerLink]="['/produits', produit()?.id, 'modifier']">Modifier</a>
+    </div>
+    <article class="details-card">
+      <div class="detail">
+        <span>Référence</span><strong>{{ produit()?.reference }}</strong>
+      </div>
+      <div class="detail">
+        <span>Catégorie</span><strong>{{ produit()?.categorie }}</strong>
+      </div>
+      <div class="detail">
+        <span>Prix d'achat</span><strong>{{ produit()?.prixAchat | number }} FCFA</strong>
+      </div>
+      <div class="detail">
+        <span>Prix de vente</span><strong>{{ produit()?.prixVente | number }} FCFA</strong>
+      </div>
+      <div class="detail">
+        <span>Quantité</span><strong>{{ produit()?.quantite }}</strong>
+      </div>
+      <div class="detail">
+        <span>Seuil d'alerte</span><strong>{{ produit()?.seuilAlerte }}</strong>
+      </div>
+      <div class="detail">
+        <span>Statut</span><strong>{{ produit()?.statut }}</strong>
+      </div>
+      <div class="detail full">
+        <span>Description</span><strong>{{ produit()?.description || 'Aucune description' }}</strong>
+      </div>
+    </article>
+    <a routerLink="/produits" class="back">← Retour aux produits</a>
+  <!-- } @else {
+    <div class="not-found">
+      <h2>Produit introuvable</h2>
+      <a routerLink="/produits">Retour à la liste</a>
+    </div>
+  } -->
+</section>

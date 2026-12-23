@@ -1,0 +1,64 @@
+{
+  "produits": [
+    {
+      "id": "1",
+      "nom": "Ordinateur HP",
+      "reference": "PRD-001",
+      "description": "Ordinateur portable HP",
+      "prixAchat": 200000,
+      "prixVente": 250000,
+      "quantite": 12,
+      "seuilAlerte": 5,
+      "categorie": "Informatique",
+      "statut": "ACTIF"
+    },
+    {
+      "id": "2",
+      "nom": "Clavier Logitech",
+      "reference": "PRD-002",
+      "description": "Clavier USB",
+      "prixAchat": 10000,
+      "prixVente": 15000,
+      "quantite": 35,
+      "seuilAlerte": 10,
+      "categorie": "Accessoires",
+      "statut": "ACTIF"
+    },
+    {
+      "id": "3",
+      "nom": "Souris sans fil",
+      "reference": "PRD-003",
+      "description": "Souris optique sans fil",
+      "prixAchat": 5000,
+      "prixVente": 8000,
+      "quantite": 4,
+      "seuilAlerte": 5,
+      "categorie": "Accessoires",
+      "statut": "ACTIF"
+    },
+    {
+      "id": "786f",
+      "nom": "Carte graphique",
+      "reference": "RTX5040",
+      "description": "Augmente les performances de votre pc en particulier pour les logiciels professionnels",
+      "prixAchat": 30000,
+      "prixVente": 35000,
+      "quantite": 3,
+      "seuilAlerte": 1,
+      "categorie": "Informatique",
+      "statut": "ACTIF"
+    }
+  ],
+  "categories": [
+    {
+      "id": "1",
+      "text": "a comment about post 1",
+      "postId": "1"
+    },
+    {
+      "id": "2",
+      "text": "another comment about post 1",
+      "postId": "1"
+    }
+  ]
+}

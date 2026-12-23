@@ -1,0 +1,23 @@
+.topbar {
+  min-height: 76px;
+  padding: 14px 28px;
+  background: white;
+  border-bottom: 1px solid #e8edf3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+ 
+p { margin: 4px 0 0; color: #64748b; font-size: 13px; }
+.user { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #dceff1; color: #087e8b; font-weight: 700;
+}
+ 
+@media (max-width: 600px) {
+  .topbar { padding: 12px 16px; }
+  .user span { display: none; }
+}

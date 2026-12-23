@@ -1,0 +1,34 @@
+<section class="page">
+  <div class="page-heading">
+    <div>
+      <h1>Tableau de bord</h1>
+      <p>Vue générale de votre activité.</p>
+    </div>
+  </div>
+ 
+  <div class="stats-grid">
+    <article class="stat-card">
+      <span class="stat-label">Produits</span>
+      <strong>{{ totalProduits() }}</strong>
+      <small>Produits enregistrés</small>
+    </article>
+ 
+    <article class="stat-card warning">
+      <span class="stat-label">Stock faible</span>
+      <strong>{{ stockFaible() }}</strong>
+      <small>À réapprovisionner</small>
+    </article>
+ 
+    <article class="stat-card">
+      <span class="stat-label">Valeur du stock</span>
+      <strong>{{ formaterMontant(valeurStock()) }}</strong>
+      <small>Calcul au prix d'achat</small>
+    </article>
+  </div>
+ 
+  <div class="panel">
+    <h2>Bienvenue sur StockManager</h2>
+    <p>Utilisez le menu pour consulter et gérer vos produits.</p>
+  </div>
+</section>
+

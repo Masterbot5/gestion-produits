@@ -1,0 +1,83 @@
+<section class="form-page">
+  <div class="page-heading">
+    <div>
+      <h1>{{ modification ? 'Modifier le produit' : 'Ajouter un produit' }}</h1>
+      <p>Renseignez les informations du produit.</p>
+    </div>
+    <a routerLink="/produits" class="back-link">Retour à la liste</a>
+  </div>
+ 
+  @if (erreur) {
+    <div class="error-box">{{ erreur }}</div>
+}
+ 
+  <form [formGroup]="form" (ngSubmit)="enregistrer()">
+    <div class="form-grid">
+      <div class="field">
+        <label for="nom">Nom du produit *</label>
+        <input id="nom" formControlName="nom" placeholder="Ex. Ordinateur HP">
+        @if (form.controls.nom.touched && form.controls.nom.hasError('required')) {
+          <small>Le nom est obligatoire.</small>
+        }
+      </div>
+ 
+      <div class="field">
+        <label for="reference">Référence *</label>
+        <input id="reference" formControlName="reference" placeholder="PRD-004">
+        @if (form.controls.reference.touched && form.controls.reference.invalid) {
+          <small>La référence est obligatoire (30 caractères maximum).</small>
+        }
+      </div>
+ 
+      <div class="field">
+        <label for="prixAchat">Prix d'achat (FCFA) *</label>
+        <input id="prixAchat" type="number" min="0" formControlName="prixAchat">
+      </div>
+ 
+      <div class="field">
+        <label for="prixVente">Prix de vente (FCFA) *</label>
+        <input id="prixVente" type="number" min="0" formControlName="prixVente">
+      </div>
+ 
+      <div class="field">
+        <label for="quantite">Quantité *</label>
+        <input id="quantite" type="number" min="0" formControlName="quantite">
+      </div>
+ 
+      <div class="field">
+        <label for="seuilAlerte">Seuil d'alerte *</label>
+        <input id="seuilAlerte" type="number" min="0" formControlName="seuilAlerte">
+      </div>
+ 
+      <div class="field">
+        <label for="categorie">Catégorie *</label>
+        <select id="categorie" formControlName="categorie">
+          <option value="Informatique">Informatique</option>
+          <option value="Accessoires">Accessoires</option>
+          <option value="Mobilier">Mobilier</option>
+        </select>
+      </div>
+ 
+      <div class="field">
+        <label for="statut">Statut</label>
+        <select id="statut" formControlName="statut">
+          <option value="ACTIF">Actif</option>
+          <option value="INACTIF">Inactif</option>
+        </select>
+      </div>
+ 
+      <div class="field full">
+        <label for="description">Description</label>
+        <textarea id="description" rows="4" formControlName="description"
+          placeholder="Description du produit..."></textarea>
+      </div>
+    </div>
+ 
+    <div class="form-actions">
+      <a routerLink="/produits" class="btn-secondary">Annuler</a>
+      <button type="submit" class="btn-primary">
+        {{ modification ? 'Enregistrer les modifications' : 'Créer le produit' }}
+      </button>
+    </div>
+  </form>
+</section>

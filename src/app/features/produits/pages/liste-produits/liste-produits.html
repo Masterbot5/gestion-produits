@@ -1,0 +1,54 @@
+<section class="page">
+  <div class="page-heading">
+    <div>
+      <h1>Produits</h1>
+      <p>Consultez et gérez votre catalogue.</p>
+    </div>
+    <a class="btn-primary" routerLink="/produits/nouveau">+ Ajouter un produit</a>
+  </div>
+ 
+  <div class="toolbar">
+    <input
+      #champRecherche
+      type="search"
+      placeholder="Rechercher par nom, référence ou catégorie..."
+      (input)="changerRecherche(champRecherche.value)"
+    >
+    <span>{{ produitsFiltres().length }} produit(s)</span>
+  </div>
+ 
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Référence</th><th>Nom</th><th>Catégorie</th>
+          <th>Prix de vente</th><th>Quantité</th><th>Statut</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of produitsFiltres(); track p.id) {
+          <tr>
+            <td>{{ p.reference }}</td>
+            <td class="product-name">{{ p.nom }}</td>
+            <td>{{ p.categorie }}</td>
+            <td>{{ p.prixVente | number:'1.0-0' }} FCFA</td>
+            <td>
+              <span [class.low-stock]="p.quantite <= p.seuilAlerte">
+                {{ p.quantite }}
+              </span>
+            </td>
+            <td><span class="status">{{ p.statut }}</span></td>
+            <td class="actions">
+              <a [routerLink]="['/produits', p.id]">Voir</a>
+              <a [routerLink]="['/produits', p.id, 'modifier']">Modifier</a>
+              <button type="button" (click)="supprimer(p.id, p.nom)">Supprimer</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7" class="empty">Aucun produit trouvé.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
